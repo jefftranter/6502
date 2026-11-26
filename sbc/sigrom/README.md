@@ -1,28 +1,31 @@
 Test ROM for Signature Analysis
 ===============================
 
-This code is a special ROM used to demonstrate using an HP 5005B
-Signature Multimeter. The ROM code exercises varies signals and the
-5005B can measure signatures to verify correct operation.
+This code is a special ROM used to demonstrate using an HP 5005B Signature Multimeter. The ROM code exercises varies signals and the 5005B can measure signatures to verify correct operation.
 
-It should work with other signature analyzers, provided that they use
-the same HP CRC algorithm.
+It should work with other signature analyzers, provided that they use the same HP CRC algorithm.
 
 Connect the HP 5005B as follows:
+
+```
 CLOCK = PHI2 (falling edge)
 START = VIA PB0 (rising edge)
 STOP  = VIA PB1 (rising edge)
 DATA  = Test point
+```
 
-Connect VIA PA0 and PA1 lines to GND or VCC to select the diagnostic
-operating mode:
+Connect VIA PA0 and PA1 lines to GND or VCC to select the diagnostic operating mode:
+
+```
 00 = Address bus
 01 = Data bus
 10 = Memory decoding
 11 = NOP generator
+```
 
 The following signatures are for a known good board running at 2 MHz.
 
+```
 Signal Signature
 ------ ---------
 PHI2   Frequency: 2000 kHz
@@ -52,3 +55,4 @@ D4     P367
 D5     CFU5
 D6     5A72
 D7     4H39
+```
